@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surge</title>
+  <link rel="stylesheet" href="style2.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <div class="app-header">
+      <div class="header-left">
+        <span class="header-icon">⚡</span>
+        <div>
+          <p class="header-title">Surge</p>
+          <p class="header-subtitle">AI Productivity Coach • Powered by Google AI</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="view-toggle">
+          <button class="view-tab active" id="chatTabBtn" onclick="showView('chat')">Chat</button>
+          <button class="view-tab" id="momentumTabBtn" onclick="showView('momentum')">⚡ Momentum</button>
+        </div>
+        <div class="header-status">
+          <span class="status-dot"></span> Live
+        </div>
+      </div>
+    </div>
+
+    <div id="chatView">
+      <div class="suggestion-bar">
+        <p class="suggestion-label">Try asking:</p>
+        <button class="suggestion-chip" onclick="fillSuggestion('I have an exam in 3 hours and haven\'t studied')">📚 Exam in 3 hours</button>
+        <button class="suggestion-chip" onclick="fillSuggestion('I have a work presentation due in 2 hours')">💼 Work presentation</button>
+        <button class="suggestion-chip" onclick="fillSuggestion('I have an assignment due tonight and I\'m stuck')">✏️ Stuck on assignment</button>
+      </div>
+
+      <div class="chat-window" id="chatWindow">
+        <div class="message ai-message">
+          <div class="avatar ai-avatar">⚡</div>
+          <div class="bubble ai-bubble">
+            <strong>Hey! I'm your Last-Minute Life Saver. 🎯</strong><br><br>
+            Tell me what's due and when — I'll build you a realistic step-by-step rescue plan in seconds.<br><br>
+            <em>Example: "I have a 5-page essay due in 3 hours and haven't started"</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <input
+          type="text"
+          id="userInput"
+          class="text-input"
+          placeholder="What's due, and when? Tell me everything..."
+        />
+        <button id="sendBtn" class="send-button" onclick="sendMessage()">
+          Send ➤
+        </button>
+      </div>
+    </div>
+
+    <div id="momentumView" class="momentum-view" style="display:none;">
+      <div class="momentum-scroll">
+        <div class="momentum-grid">
+          <div class="momentum-card">
+            <p class="momentum-card-label">Productivity Score</p>
+            <p class="momentum-score" id="mmScore">0</p>
+          </div>
+          <div class="momentum-card">
+            <p class="momentum-card-label">Streak</p>
+            <p class="momentum-score" id="mmStreak">0 🔥</p>
+          </div>
+          <div class="momentum-card">
+            <p class="momentum-card-label">Peak Hours</p>
+            <p class="momentum-score momentum-score-sm" id="mmPeak">—</p>
+          </div>
+        </div>
+
+        <div class="momentum-card momentum-wide">
+          <p class="momentum-card-label">Weekly Activity</p>
+          <div class="momentum-chart" id="mmChart"></div>
+        </div>
+
+        <div class="momentum-card momentum-wide momentum-insight">
+          <p class="momentum-card-label">✨ Insight</p>
+          <p id="mmInsight">Complete a few tasks to unlock your insight.</p>
+        </div>
+      </div>
+    </div>
+<footer class="app-footer">
+    <span>⚡ Surge</span>
+    <span>•</span>
+    <span>Powered by Google Gemini</span>
+    <span>•</span>
+    <span>Built for Hackathon 2026</span>
+</footer>
+
+  </div>
+
+  <script src="script2.js"></script>
+</body>
+</html>
